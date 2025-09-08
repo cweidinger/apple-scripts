@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 
+        Label: A unique identifier for this agent. 
+        It's best practice to use a reverse-domain-name style.
+    -->
+    <key>Label</key>
+    <string>com.user.enable_downtime</string>
+
+    <!-- 
+        ProgramArguments: The command to execute.
+        The first string is the executable (osascript for AppleScript).
+        The second string is the path to your script.
+        
+        IMPORTANT: You MUST replace "/Users/your_username/path/to/enable_downtime.applescript"
+        with the actual, absolute path to where you save the script.
+        You can find the path by dragging the file into a Terminal window.
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/osascript</string>
+        <string>/Users/clayweidinger/git/apple-scripts/enable_downtime.applescript</string>
+    </array>
+
+    <!-- 
+        RunAtLoad: If set to true, the job will run once as soon as it is loaded.
+    -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 
+        StartInterval: The interval, in seconds, at which to run the script.
+        300 seconds = 5 minutes. Adjust as needed.
+    -->
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <!-- 
+        StandardErrorPath & StandardOutPath: Log files for debugging.
+        These will be created in your home directory's Log folder.
+        You can view them with the Console app to see script output and errors.
+    -->
+    <key>StandardErrorPath</key>
+    <string>/Users/clayweidinger/Library/Logs/com.user.enable_downtime.err</string>
+    <key>StandardOutPath</key>
+    <string>/Users/clayweidinger/Library/Logs/com.user.enable_downtime.out</string>
+</dict>
+</plist>
+
